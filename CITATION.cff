@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite the associated PoEM 2026 paper and this deposit."
+title: "PM4Py-UCM Reflexive Development-Mining and Quality Toolkit (replication package)"
+type: software
+version: 1.0.0
+doi: "10.5281/zenodo.21611544"
+license: MIT
+authors:
+  - family-names: Amyot
+    given-names: Daniel
+    orcid: "https://orcid.org/0000-0003-2414-1791"
+    affiliation: "University of Ottawa, Canada"
+keywords:
+  - process mining
+  - enterprise modeling
+  - AI-assisted software development
+  - LLM coding agents
+  - User Requirements Notation
+  - Use Case Maps
+  - reflexive analysis
+  - software quality
+repository-code: "https://github.com/ProcessMining-uOttawa/pm4py-ucm"
+references:
+  - type: conference-paper
+    title: "Building a Process-Modeling Tool using Agentic AI: An Experience Report on PM4Py-UCM"
+    authors:
+      - family-names: Amyot
+        given-names: Daniel
+    conference:
+      name: "18th IFIP WG 8.1 Working Conference on the Practice of Enterprise Modeling (PoEM 2026)"
+    year: 2026
+    notes: "Add the DOI once assigned."

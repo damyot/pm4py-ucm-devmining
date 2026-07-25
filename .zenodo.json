@@ -1,0 +1,41 @@
+{
+  "title": "PM4Py-UCM Reflexive Development-Mining and Quality Toolkit (replication package)",
+  "upload_type": "software",
+  "description": "<p>Replication package for the PoEM 2026 paper <em>\"Building a Process-Modeling Tool using Agentic AI: An Experience Report on PM4Py-UCM\"</em> (D. Amyot). It provides reusable, privacy-preserving scripts to (i) mine an AI coding agent's development record (Claude Code session transcripts and git history), (ii) apply the interaction taxonomy and compute the development metrics, (iii) assess the resulting code's quality, security, and architecture with standard third-party analyzers, and (iv) regenerate the paper's figures and tables. It also includes the prompt-free derived results (CSV/JSON), the generated figures, the metamodel/architecture diagrams, and the online appendix reporting the full labelling-reliability comparison.</p><p><strong>Privacy:</strong> no raw prompts, chat transcripts, or turn text are included; only aggregated, prompt-free artefacts. The corpus is single-subject (the author's own development).</p><p><strong>Reproduce:</strong> see README.md. Development-mining scripts read Claude Code transcripts and the pm4py-ucm git history; quality scripts read a pm4py-ucm checkout (set PROJECT_REPO).</p>",
+  "creators": [
+    {
+      "name": "Amyot, Daniel",
+      "orcid": "0000-0003-2414-1791",
+      "affiliation": "University of Ottawa, Canada"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "version": "1.0.0",
+  "language": "eng",
+  "keywords": [
+    "process mining",
+    "enterprise modeling",
+    "AI-assisted software development",
+    "LLM coding agents",
+    "User Requirements Notation",
+    "Use Case Maps",
+    "reflexive analysis",
+    "software quality",
+    "reproducibility",
+    "PoEM"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "identifier": "https://poem2026.aegean.gr/"
+    },
+    {
+      "relation": "references",
+      "scheme": "url",
+      "identifier": "https://github.com/ProcessMining-uOttawa/pm4py-ucm"
+    }
+  ],
+  "notes": "Once the paper's DOI is assigned, add a related_identifier of type 'isSupplementTo' with scheme 'doi'."
+}

@@ -1,0 +1,53 @@
+// Pipeline overview for the PM4Py-UCM reflexive-mining replication package.
+// Render:  dot -Tpng pipeline.dot -o pipeline.png   (and -Tsvg for pipeline.svg)
+digraph pipeline {
+  rankdir=LR;
+  labelloc=t;
+  label=<<b><font color="#044c7f" point-size="20">From an AI agent's build logs to trustworthy evidence</font></b>>;
+  fontname="Helvetica";
+  nodesep=0.32; ranksep=0.7;
+  node [shape=box, style="rounded,filled", penwidth=0,
+        fontname="Helvetica", fontsize=11, margin="0.14,0.09"];
+  edge [color="#7a7a7a", penwidth=1.6, arrowsize=0.7];
+
+  subgraph cluster_in {
+    style=filled; color="#eaf2fb"; labeljust=l;
+    fontname="Helvetica"; fontsize=13; fontcolor="#1c6ea4"; label="INPUTS";
+    node [fillcolor="#cfe3fa"];
+    a1 [label="AI agent chat logs\n(Claude Code transcripts)"];
+    a2 [label="Version history\n(git commits & releases)"];
+    a3 [label="The tool's source code"];
+    a4 [label="The tool's test suite\n(≈880 test cases)"];
+  }
+
+  subgraph cluster_mid {
+    style=filled; color="#fbeee6"; labeljust=l;
+    fontname="Helvetica"; fontsize=13; fontcolor="#b85450";
+    label="REFLEXIVE-MINING PIPELINE";
+    node [fillcolor="#fcdcc6"];
+    b1 [label="1  Extract events\nsessions · turns · tool calls"];
+    b2 [label="2  Label interactions\nfeature? · fix? · correction?"];
+    b3 [label="3  Measure the code\ntests · quality · security · architecture"];
+  }
+
+  subgraph cluster_out {
+    style=filled; color="#e7f2e4"; labeljust=l;
+    fontname="Helvetica"; fontsize=13; fontcolor="#2e7d32"; label="OUTPUTS";
+    node [fillcolor="#cde9c8"];
+    c1 [label="How the tool was built\n18 sessions · 374 turns · fix:feature 2.3:1"];
+    c2 [label="Charts & tables\n(paper-ready figures)"];
+    c3 [label="Evidence you can trust\n90% coverage · 0 high-severity issues"];
+  }
+
+  a1 -> b1;
+  a2 -> b1;
+  a3 -> b3;
+  a4 -> b3;
+  b1 -> b2;
+  b2 -> b3;
+  b2 -> c1;
+  b1 -> c2 [style=dashed];
+  b2 -> c2 [style=dashed];
+  b3 -> c2 [style=dashed];
+  b3 -> c3;
+}

@@ -1,0 +1,11 @@
+primary,count,pct
+fix,107,33.8
+clarification,51,16.1
+feature,47,14.8
+release_ops,34,10.7
+docs,26,8.2
+design,24,7.6
+meta_process,21,6.6
+data_analysis,4,1.3
+refactor,2,0.6
+test_qa,1,0.3

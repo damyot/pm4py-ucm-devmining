@@ -1,0 +1,18 @@
+topic,total,fix,feature,pct_fix,corrects_agent,cross_cutting
+scenarios & conditions,38,18,8,47.0,16,4
+visualization & layout,36,28,8,78.0,10,2
+mining & filtering,22,11,6,50.0,2,1
+release & CI,21,3,0,14.0,0,4
+dashboards,18,10,3,56.0,5,1
+other/uncategorised,18,3,4,17.0,3,0
+web/Streamlit UI,17,8,4,47.0,5,2
+docs & paper,15,1,0,7.0,0,8
+performance & heat-maps,13,4,5,31.0,2,3
+families & compare,13,9,3,69.0,6,0
+decomposition & stubs,9,3,2,33.0,2,1
+jUCMNav export/round-trip,6,5,0,83.0,5,0
+sessions & save/load,5,2,1,40.0,0,2
+code/notebook export,5,0,2,0.0,0,2
+performers & components,4,2,1,50.0,1,0
+metamodel/object-model,3,0,0,0.0,0,0
+tests & QA,2,0,0,0.0,0,1

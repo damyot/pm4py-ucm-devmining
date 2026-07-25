@@ -1,0 +1,53 @@
+// Compact pipeline overview (LNCS-friendly). Three columns: inputs | pipeline | outputs,
+// each stacked vertically, so the figure is a compact rectangle with legible text.
+// Title belongs in the LaTeX \caption.
+// Render:  dot -Tsvg pipeline_compact.dot -o pipeline_compact.svg
+//          dot -Tpng -Gdpi=300 pipeline_compact.dot -o pipeline_compact.png
+digraph pipeline {
+  rankdir=LR;
+  fontname="Helvetica";
+  nodesep=0.16; ranksep=0.6;
+  node [shape=box, style="rounded,filled", penwidth=0,
+        fontname="Helvetica", fontsize=12, margin="0.12,0.06"];
+  edge [color="#7a7a7a", penwidth=1.5, arrowsize=0.6];
+
+  subgraph cluster_in {
+    style=filled; color="#eaf2fb"; labeljust=l; margin=6;
+    fontname="Helvetica-Bold"; fontsize=12.5; fontcolor="#1c6ea4"; label="INPUTS";
+    node [fillcolor="#cfe3fa"];
+    a1 [label="Chat logs\n(Claude Code)"];
+    a2 [label="Git history\n(commits · releases)"];
+    a3 [label="Source code"];
+    a4 [label="Test suite\n(≈880 tests)"];
+    { rank=same; a1; a2; a3; a4; }
+    a1 -> a2 -> a3 -> a4 [style=invis, constraint=false];
+  }
+
+  subgraph cluster_mid {
+    style=filled; color="#fbeee6"; labeljust=l; margin=6;
+    fontname="Helvetica-Bold"; fontsize=12.5; fontcolor="#b85450"; label="PIPELINE";
+    node [fillcolor="#fcdcc6"];
+    b1 [label="1 · Extract\nsessions · turns · calls"];
+    b2 [label="2 · Label\nfeature · fix · correction"];
+    b3 [label="3 · Measure\ntests · quality · security"];
+    { rank=same; b1; b2; b3; }
+    b1 -> b2 -> b3 [constraint=false];      // vertical spine (flat arrows)
+  }
+
+  subgraph cluster_out {
+    style=filled; color="#e7f2e4"; labeljust=l; margin=6;
+    fontname="Helvetica-Bold"; fontsize=12.5; fontcolor="#2e7d32"; label="OUTPUTS";
+    node [fillcolor="#cde9c8"];
+    c2 [label="Figures & tables"];
+    c1 [label="Build story\n18 sessions · 374 turns"];
+    c3 [label="Trusted evidence\n90% cov · 0 high-sev"];
+    { rank=same; c2; c1; c3; }
+    c2 -> c1 -> c3 [style=invis, constraint=false];
+  }
+
+  a1 -> b1; a2 -> b1; a3 -> b3; a4 -> b3;
+  b2 -> c1;
+  b3 -> c3;
+  b1 -> c2 [style=dashed];
+  b2 -> c2 [style=dashed];
+}

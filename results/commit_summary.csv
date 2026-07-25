@@ -1,0 +1,10 @@
+type,count,insertions,deletions,test_insertions
+other,72,42483,5665,8482
+feat,30,26108,2159,3133
+fix,23,2566,618,721
+docs,12,3304,356,246
+chore,5,158,10,0
+test,2,70,1,63
+perf,2,502,345,3
+ci,1,4,2,0
+refactor,1,9,31,0

@@ -1,0 +1,18 @@
+topic,turns,pct_of_topic_bearing
+scenarios & conditions,38,15.5
+visualization & layout,36,14.7
+mining & filtering,22,9.0
+release & CI,21,8.6
+dashboards,18,7.3
+other/uncategorised,18,7.3
+web/Streamlit UI,17,6.9
+docs & paper,15,6.1
+performance & heat-maps,13,5.3
+families & compare,13,5.3
+decomposition & stubs,9,3.7
+jUCMNav export/round-trip,6,2.4
+sessions & save/load,5,2.0
+code/notebook export,5,2.0
+performers & components,4,1.6
+metamodel/object-model,3,1.2
+tests & QA,2,0.8

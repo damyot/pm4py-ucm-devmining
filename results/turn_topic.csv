@@ -1,0 +1,318 @@
+gid,topic
+1,dashboards
+3,visualization & layout
+4,scenarios & conditions
+5,performers & components
+6,families & compare
+7,performance & heat-maps
+8,release & CI
+9,dashboards
+12,performance & heat-maps
+13,other/uncategorised
+14,dashboards
+15,sessions & save/load
+16,sessions & save/load
+17,families & compare
+18,performance & heat-maps
+20,visualization & layout
+21,performance & heat-maps
+22,performance & heat-maps
+24,mining & filtering
+25,other/uncategorised
+26,tests & QA
+27,other/uncategorised
+28,other/uncategorised
+29,other/uncategorised
+30,other/uncategorised
+31,other/uncategorised
+32,other/uncategorised
+33,other/uncategorised
+34,other/uncategorised
+35,scenarios & conditions
+36,scenarios & conditions
+37,metamodel/object-model
+38,scenarios & conditions
+39,jUCMNav export/round-trip
+40,scenarios & conditions
+41,scenarios & conditions
+42,scenarios & conditions
+43,scenarios & conditions
+44,scenarios & conditions
+45,scenarios & conditions
+46,scenarios & conditions
+47,release & CI
+48,scenarios & conditions
+49,scenarios & conditions
+50,scenarios & conditions
+51,jUCMNav export/round-trip
+53,scenarios & conditions
+54,scenarios & conditions
+55,scenarios & conditions
+56,scenarios & conditions
+57,other/uncategorised
+58,other/uncategorised
+59,scenarios & conditions
+60,docs & paper
+61,dashboards
+62,tests & QA
+63,docs & paper
+64,mining & filtering
+65,other/uncategorised
+66,dashboards
+67,web/Streamlit UI
+68,dashboards
+70,dashboards
+71,dashboards
+72,dashboards
+73,release & CI
+74,dashboards
+75,dashboards
+76,dashboards
+77,performance & heat-maps
+78,docs & paper
+79,dashboards
+80,other/uncategorised
+81,other/uncategorised
+82,other/uncategorised
+84,other/uncategorised
+85,other/uncategorised
+86,dashboards
+87,other/uncategorised
+88,decomposition & stubs
+89,decomposition & stubs
+90,mining & filtering
+91,visualization & layout
+92,decomposition & stubs
+93,decomposition & stubs
+94,performers & components
+95,visualization & layout
+96,dashboards
+97,visualization & layout
+98,other/uncategorised
+99,release & CI
+100,performers & components
+101,visualization & layout
+102,visualization & layout
+103,visualization & layout
+104,visualization & layout
+105,visualization & layout
+106,other/uncategorised
+107,performers & components
+108,other/uncategorised
+109,mining & filtering
+110,other/uncategorised
+111,visualization & layout
+112,release & CI
+113,visualization & layout
+114,performers & components
+115,other/uncategorised
+116,performers & components
+117,web/Streamlit UI
+118,other/uncategorised
+120,other/uncategorised
+121,other/uncategorised
+122,visualization & layout
+123,release & CI
+124,code/notebook export
+125,decomposition & stubs
+126,release & CI
+127,visualization & layout
+128,visualization & layout
+129,visualization & layout
+130,performers & components
+131,decomposition & stubs
+132,web/Streamlit UI
+133,jUCMNav export/round-trip
+134,mining & filtering
+135,dashboards
+136,mining & filtering
+137,mining & filtering
+138,mining & filtering
+139,mining & filtering
+140,performers & components
+141,docs & paper
+143,visualization & layout
+144,release & CI
+146,other/uncategorised
+147,mining & filtering
+149,other/uncategorised
+150,performers & components
+151,mining & filtering
+152,web/Streamlit UI
+153,web/Streamlit UI
+154,web/Streamlit UI
+156,other/uncategorised
+157,other/uncategorised
+158,decomposition & stubs
+159,other/uncategorised
+160,performers & components
+161,decomposition & stubs
+162,code/notebook export
+163,metamodel/object-model
+164,docs & paper
+165,metamodel/object-model
+166,performers & components
+167,web/Streamlit UI
+168,tests & QA
+169,performance & heat-maps
+170,performance & heat-maps
+171,release & CI
+172,release & CI
+173,other/uncategorised
+174,other/uncategorised
+176,scenarios & conditions
+177,scenarios & conditions
+179,other/uncategorised
+180,scenarios & conditions
+181,web/Streamlit UI
+182,families & compare
+183,release & CI
+184,families & compare
+185,release & CI
+186,tests & QA
+187,tests & QA
+188,mining & filtering
+189,decomposition & stubs
+190,decomposition & stubs
+194,families & compare
+195,visualization & layout
+196,jUCMNav export/round-trip
+197,scenarios & conditions
+198,decomposition & stubs
+199,families & compare
+200,scenarios & conditions
+201,performance & heat-maps
+203,jUCMNav export/round-trip
+205,jUCMNav export/round-trip
+206,jUCMNav export/round-trip
+207,docs & paper
+208,performance & heat-maps
+209,other/uncategorised
+210,families & compare
+211,other/uncategorised
+212,families & compare
+213,visualization & layout
+215,families & compare
+216,visualization & layout
+217,release & CI
+218,release & CI
+219,release & CI
+220,docs & paper
+221,metamodel/object-model
+222,decomposition & stubs
+224,decomposition & stubs
+225,web/Streamlit UI
+226,decomposition & stubs
+227,web/Streamlit UI
+228,release & CI
+229,web/Streamlit UI
+230,web/Streamlit UI
+231,performance & heat-maps
+232,docs & paper
+233,web/Streamlit UI
+234,performance & heat-maps
+235,other/uncategorised
+236,code/notebook export
+237,families & compare
+238,performance & heat-maps
+239,families & compare
+240,dashboards
+242,families & compare
+243,code/notebook export
+244,performance & heat-maps
+245,dashboards
+246,sessions & save/load
+247,release & CI
+248,code/notebook export
+249,dashboards
+250,dashboards
+251,visualization & layout
+260,performance & heat-maps
+261,release & CI
+262,performance & heat-maps
+263,release & CI
+264,other/uncategorised
+265,other/uncategorised
+267,other/uncategorised
+269,dashboards
+270,dashboards
+271,dashboards
+272,dashboards
+273,dashboards
+274,other/uncategorised
+275,other/uncategorised
+276,visualization & layout
+277,visualization & layout
+278,visualization & layout
+279,other/uncategorised
+289,families & compare
+291,visualization & layout
+292,performers & components
+293,visualization & layout
+294,web/Streamlit UI
+295,web/Streamlit UI
+296,other/uncategorised
+297,scenarios & conditions
+299,docs & paper
+300,scenarios & conditions
+301,docs & paper
+302,release & CI
+303,other/uncategorised
+311,families & compare
+313,docs & paper
+314,other/uncategorised
+315,other/uncategorised
+316,web/Streamlit UI
+317,scenarios & conditions
+318,scenarios & conditions
+319,docs & paper
+320,scenarios & conditions
+321,decomposition & stubs
+322,scenarios & conditions
+324,scenarios & conditions
+325,scenarios & conditions
+326,release & CI
+327,docs & paper
+329,jUCMNav export/round-trip
+330,metamodel/object-model
+331,scenarios & conditions
+332,docs & paper
+333,metamodel/object-model
+335,mining & filtering
+336,other/uncategorised
+337,other/uncategorised
+338,mining & filtering
+339,other/uncategorised
+340,scenarios & conditions
+341,docs & paper
+342,mining & filtering
+343,docs & paper
+344,other/uncategorised
+345,scenarios & conditions
+346,dashboards
+347,scenarios & conditions
+348,scenarios & conditions
+349,release & CI
+350,release & CI
+351,web/Streamlit UI
+352,release & CI
+353,tests & QA
+354,scenarios & conditions
+355,scenarios & conditions
+356,docs & paper
+357,scenarios & conditions
+358,docs & paper
+359,release & CI
+360,mining & filtering
+361,families & compare
+362,web/Streamlit UI
+363,web/Streamlit UI
+364,mining & filtering
+365,web/Streamlit UI
+366,other/uncategorised
+367,sessions & save/load
+368,dashboards
+369,scenarios & conditions
+371,sessions & save/load
+372,other/uncategorised
+373,dashboards

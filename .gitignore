@@ -1,0 +1,41 @@
+# ---- NEVER commit raw prompts / discussions / transcripts ----
+# The out/ directory holds text-bearing derivatives (user-turn text, tool
+# targets, previews). Only the prompt-free aggregates in results/ are tracked.
+out/
+*.jsonl
+*_for_review.txt
+turn_index.json
+# raw Claude Code transcripts must never be copied into this repo
+transcripts/
+*.raw.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# editor swap/temp files
+*.swp
+*.swo
+*.swn
+.*.swp
+*~
+
+# manuscript and writing notes are maintained OUTSIDE this replication package
+docs/
+paper/
+
+# LaTeX build artifacts (rebuild with: tectonic paper/main.tex)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.pdf
+paper/pg_*.png
+paper/pv_*.png
+paper/_build/

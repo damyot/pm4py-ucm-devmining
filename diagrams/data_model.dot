@@ -1,0 +1,110 @@
+// Data model for the PM4Py-UCM reflexive-mining replication package.
+// Render:  dot -Tpng data_model.dot -o data_model.png   (and -Tsvg for data_model.svg)
+digraph datamodel {
+  rankdir=TB;
+  labelloc=t;
+  label=<<b><font color="#044c7f" point-size="18">Data model of the reflexive-mining pipeline</font></b>>;
+  fontname="Helvetica";
+  nodesep=0.45; ranksep=0.55;
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [color="#5a5a5a", penwidth=1.1, arrowhead=vee, arrowsize=0.7,
+        fontname="Helvetica", fontsize=9];
+
+  Project [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#6c8ebf" bgcolor="#ddebf7">
+      <tr><td align="center"><b>Project</b></td></tr><hr/>
+      <tr><td align="left">+ project keyword</td></tr>
+      <tr><td align="left">+ repo path</td></tr>
+      <tr><td align="left">+ transcript folder</td></tr>
+    </table>>];
+
+  Session [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#6c8ebf" bgcolor="#f5f8fc">
+      <tr><td align="center"><b>Session</b></td></tr><hr/>
+      <tr><td align="left">+ id</td></tr>
+      <tr><td align="left">+ folder (main / worktree)</td></tr>
+      <tr><td align="left">+ start, end</td></tr>
+      <tr><td align="left">+ active_min</td></tr><hr/>
+      <tr><td align="left">+ user_turns : int</td></tr>
+      <tr><td align="left">+ tool_calls : int</td></tr>
+      <tr><td align="left">+ models, tokens</td></tr>
+    </table>>];
+
+  UserTurn [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#6c8ebf" bgcolor="#f5f8fc">
+      <tr><td align="center"><b>UserTurn</b></td></tr><hr/>
+      <tr><td align="left">+ gid</td></tr>
+      <tr><td align="left">+ timestamp, week</td></tr>
+      <tr><td align="left">+ chars</td></tr>
+      <tr><td align="left">+ text (kept private)</td></tr>
+    </table>>];
+
+  ToolCall [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#6c8ebf" bgcolor="#f5f8fc">
+      <tr><td align="center"><b>ToolCall</b></td></tr><hr/>
+      <tr><td align="left">+ timestamp</td></tr>
+      <tr><td align="left">+ tool</td></tr>
+      <tr><td align="left">+ target</td></tr>
+    </table>>];
+
+  TurnLabel [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#b85450" bgcolor="#fbeee6">
+      <tr><td align="center"><b>TurnLabel</b></td></tr><hr/>
+      <tr><td align="left">+ primary_intent</td></tr>
+      <tr><td align="left">+ flags : set</td></tr>
+      <tr><td align="left"> (corrects_agent,</td></tr>
+      <tr><td align="left"> cross_cutting, ...)</td></tr>
+    </table>>];
+
+  TopicAssignment [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#9673a6" bgcolor="#ede4f1">
+      <tr><td align="center"><b>TopicAssignment</b></td></tr><hr/>
+      <tr><td align="left">+ topic</td></tr>
+    </table>>];
+
+  Commit [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#82b366" bgcolor="#e7f2e4">
+      <tr><td align="center"><b>Commit</b></td></tr><hr/>
+      <tr><td align="left">+ hash, date</td></tr>
+      <tr><td align="left">+ type (feat/fix/...)</td></tr>
+      <tr><td align="left">+ insertions, deletions</td></tr>
+      <tr><td align="left">+ test_insertions</td></tr>
+    </table>>];
+
+  ReleaseTag [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#82b366" bgcolor="#e7f2e4">
+      <tr><td align="center"><b>ReleaseTag</b></td></tr><hr/>
+      <tr><td align="left">+ tag</td></tr>
+      <tr><td align="left">+ date</td></tr>
+    </table>>];
+
+  TestSnapshot [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#82b366" bgcolor="#e7f2e4">
+      <tr><td align="center"><b>TestSnapshot</b></td></tr><hr/>
+      <tr><td align="left">+ date, commit</td></tr>
+      <tr><td align="left">+ test_files</td></tr>
+      <tr><td align="left">+ test_funcs</td></tr>
+    </table>>];
+
+  QualityMetrics [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#d6b656" bgcolor="#fbf3d6">
+      <tr><td align="center"><b>QualityMetrics</b></td></tr><hr/>
+      <tr><td align="left">+ coverage %</td></tr>
+      <tr><td align="left">+ avg_cc, mean_mi</td></tr>
+      <tr><td align="left">+ bandit (hi/med/lo)</td></tr>
+      <tr><td align="left">+ contracts kept</td></tr><hr/>
+      <tr><td align="left">+ dep_vulns (pip-audit)</td></tr>
+      <tr><td align="left">+ supply_chain (Scorecard)</td></tr>
+      <tr><td align="left">+ mutation_score (mutmut)</td></tr>
+    </table>>];
+
+  Project -> Session       [taillabel="1", headlabel="*"];
+  Project -> Commit        [taillabel="1", headlabel="*"];
+  Project -> ReleaseTag    [taillabel="1", headlabel="*"];
+  Project -> TestSnapshot  [taillabel="1", headlabel="*"];
+  Project -> QualityMetrics[taillabel="1", headlabel="1"];
+  Session -> UserTurn      [taillabel="1", headlabel="*"];
+  Session -> ToolCall      [taillabel="1", headlabel="*"];
+  UserTurn -> TurnLabel    [taillabel="1", headlabel="1"];
+  UserTurn -> TopicAssignment [taillabel="1", headlabel="0..1"];
+}
