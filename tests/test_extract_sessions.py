@@ -198,10 +198,32 @@ def test_process_transcript_turn_payload():
 
 def test_process_transcript_tool_call_rows():
     _, _, tool_calls = ecs.process_transcript(_synthetic_transcript(), "abcd1234", "main")
-    # row = [session, label, ts, tool, target]
+    # row = [session, label, ts, tool, target, model]
     assert [tc[3] for tc in tool_calls] == ["Read", "Grep"]
     assert tool_calls[0][4] == "a.py" and tool_calls[1][4] == "foo"
     assert all(tc[0] == "abcd1234" and tc[1] == "main" for tc in tool_calls)
+
+
+def test_process_transcript_tool_calls_carry_short_model():
+    """The emitting assistant's model travels with each tool call, so the event
+    log can compare agent generations."""
+    _, _, tool_calls = ecs.process_transcript(_synthetic_transcript(), "abcd1234", "main")
+    assert all(len(tc) == 6 for tc in tool_calls)
+    assert [tc[5] for tc in tool_calls] == ["opus-4-8", "opus-4-8"]
+
+
+@pytest.mark.parametrize("full,short", [
+    ("claude-opus-4-8-20260101", "opus-4-8"),
+    ("claude-fable-5-20251201", "fable-5"),
+    ("claude-fable-5-2", "fable-5-2"),            # a minor version is not a date
+    ("claude-fable-5-2-20261101", "fable-5-2"),
+    ("claude-opus-4-7", "opus-4-7"),
+    ("<synthetic>", "<synthetic>"),
+    (None, ""),
+    ("", ""),
+])
+def test_short_model(full, short):
+    assert ecs.short_model(full) == short
 
 
 def test_process_transcript_timing():

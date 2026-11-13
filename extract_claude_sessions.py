@@ -20,8 +20,9 @@ PM4Py-UCM study):
 The module is import-safe: reading it triggers no filesystem access. Every helper
 below is a pure function; run the extraction by executing the module (``main()``).
 """
-import os, json, glob, csv, datetime
+import os, json, glob, csv, datetime, re
 
+_DATE_SUFFIX = re.compile(r"-20\d{6}$")  # trailing release date of a full model id
 IDLE_GAP = 600  # seconds; gaps longer than this are treated as idle (not active work)
 
 
@@ -101,9 +102,15 @@ def active_minutes(recs_ts, idle_gap=IDLE_GAP):
     return active / 60
 
 
+def short_model(m):
+    """Collapse a full model id (e.g. claude-opus-4-8-20260101) to a short label.
+    Only a trailing date is stripped, so minor versions such as fable-5-2 survive."""
+    return _DATE_SUFFIX.sub("", (m or "").replace("claude-", ""))
+
+
 def normalize_models(models):
     """Collapse full model ids (e.g. claude-opus-4-8-20260101) to short labels."""
-    return {k.replace("claude-", "").split("-2")[0]: v for k, v in models.items()}
+    return {short_model(k): v for k, v in models.items()}
 
 
 def process_transcript(lines, sid, label, idle_gap=IDLE_GAP):
@@ -140,7 +147,8 @@ def process_transcript(lines, sid, label, idle_gap=IDLE_GAP):
                 n_tool += 1
                 nm = tl["name"] or "?"
                 tools_by[nm] = tools_by.get(nm, 0) + 1
-                tool_calls.append([sid, label, r.get("timestamp", ""), nm, tool_target(nm, tl["input"])])
+                tool_calls.append([sid, label, r.get("timestamp", ""), nm,
+                                   tool_target(nm, tl["input"]), short_model(m)])
         elif role == "user":
             text, _, tool_only, real = blocks_text(msg.get("content"))
             if is_substantive_turn(text, tool_only, real):
@@ -191,7 +199,9 @@ def write_outputs(out, sessions, user_turns, tool_calls):
     with open(os.path.join(out, "user_turns.jsonl"), "w", encoding="utf-8") as fh:
         for t in user_turns: fh.write(json.dumps(t, ensure_ascii=False) + "\n")
     with open(os.path.join(out, "tool_calls.csv"), "w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh); w.writerow(["session", "label", "ts", "tool", "target"]); w.writerows(tool_calls)
+        w = csv.writer(fh)
+        w.writerow(["session", "label", "ts", "tool", "target", "model"])
+        w.writerows(tool_calls)
 
 
 def print_headline(sessions, tool_calls, out):
