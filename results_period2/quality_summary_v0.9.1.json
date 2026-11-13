@@ -1,0 +1,54 @@
+{
+  "cc": {
+    "n": 1055,
+    "avg": 5.580094786729858,
+    "max": 57,
+    "rank": {
+      "C": 94,
+      "B": 173,
+      "A": 742,
+      "E": 7,
+      "D": 33,
+      "F": 6
+    }
+  },
+  "mi": {
+    "n": 88,
+    "mean": 65.21088106335056,
+    "min": 0.0,
+    "rank": {
+      "A": 81,
+      "C": 6,
+      "B": 1
+    }
+  },
+  "raw": {
+    "loc": 46586,
+    "lloc": 19973,
+    "sloc": 29799,
+    "comments": 5088,
+    "blank": 4891
+  },
+  "bandit": {
+    "total": 18,
+    "severity": {
+      "LOW": 18
+    },
+    "confidence": {
+      "MEDIUM": 4,
+      "HIGH": 14
+    },
+    "loc": 36807
+  },
+  "scope": "pm4py_ucm + web at v0.9.1 (radon, bandit); same scope as results/quality_summary.json",
+  "coverage": {
+    "tool": "pytest-cov",
+    "package": "pm4py_ucm",
+    "statements": 11055,
+    "missed": 840,
+    "line_pct": 92,
+    "tests_passed": 1546,
+    "tests_failed": 3,
+    "note": "3 failures were artefacts of the export used for the run (line endings in two fixtures, one timing threshold)"
+  }
+}

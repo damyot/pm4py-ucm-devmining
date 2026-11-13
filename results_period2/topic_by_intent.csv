@@ -1,0 +1,14 @@
+topic,total,fix,feature,pct_fix,corrects_agent,cross_cutting
+release & CI,30,4,2,13,0,4
+other/uncategorised,22,5,6,23,0,1
+scenarios & conditions,16,5,5,31,6,1
+dashboards,7,2,1,29,0,1
+mining & filtering,6,5,0,83,1,0
+docs & paper,5,0,1,0,0,4
+code/notebook export,4,2,0,50,1,2
+sessions & save/load,3,1,1,33,1,1
+tests & QA,3,1,0,33,0,1
+web/Streamlit UI,3,1,0,33,1,0
+decomposition & stubs,2,1,0,50,0,0
+visualization & layout,2,1,1,50,1,0
+performance & heat-maps,1,0,1,0,0,0

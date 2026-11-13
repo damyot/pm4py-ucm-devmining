@@ -1,0 +1,13 @@
+measure,period_1,period_2,both
+sessions,18,9 new + 1 continued,27
+raw human turns (incl. resume replays),374,183,557
+substantive human turns,317,123,440
+"agent tool actions (paper method, incl. replays)",10328,4553,14881
+tool actions per raw turn,27.6,24.9,26.7
+"active hours (gaps <= 10 min, per-session sum)",65,36.0,101
+commits,151,161,312
+releases,20,16,36
+test functions at period end,691,1174,1174
+test files at period end,26,42,42
+event-log cases,285,125,410
+event-log events,8739,3314,12053

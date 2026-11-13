@@ -26,6 +26,7 @@ time, and how the test suite grew alongside features.
 | 4b. LLM classify | `classify_turns_llm.py` | user turns (+ context) | needs `ANTHROPIC_API_KEY` |
 | 4c. Expert labels | `manual_labels.py` | 374 hand/LLM labels | **`results/*.csv` (tracked, prompt-free)** |
 | 5. Sanitise | `sanitize.py` | any text file | paths/usernames scrubbed, for optional sharing |
+| 6. Event log | `make_event_log.py` | `out/tool_calls.csv` + `results/turns_labeled.csv` + `results/turn_topic.csv` | **`results/devlog.csv` + `devlog.xes` (tracked, prompt-free)** |
 
 ## Corpus & inclusion (frozen for reproducibility)
 
@@ -79,6 +80,114 @@ message), tool-call counting and target extraction, token/model aggregation, the
 attribution, and full end-to-end runs against a synthetic transcript store and a
 throwaway git repository. The extraction modules are import-safe (no filesystem or
 git access on import), which is what makes them testable in isolation.
+
+## Mining the development record as a process
+
+`make_event_log.py` turns the mined record into a standard event log that PM4Py
+(or any process-mining tool, including PM4Py-UCM itself) can consume:
+
+```bash
+python make_event_log.py     # -> results/devlog.csv + results/devlog.xes
+```
+
+| Concept | Choice |
+|---|---|
+| **Case** | one user turn — the request handed to the agent |
+| **Event** | one agent tool call executing that request |
+| **Activity** | `concept:name` = coarse activity; `tool` keeps the original name |
+| **Timestamp** | the tool call's time (millisecond precision) |
+
+**285 cases · 8,739 events · 10 coarse activities · 42 raw tools.** The coarse
+alphabet is `EXPLORE · EDIT · TEST · VCS · SHELL · BROWSE · PLAN · ASK ·
+DELEGATE · OTHER`. Shell calls are split by what they *run* (pytest → `TEST`,
+git → `VCS`), because `Bash`/`PowerShell` alone are a quarter of all events and
+lumping them together would hide the edit→test→fix loop. Both granularities ship
+in every row, so the abstraction level is an analysis-time choice.
+
+The interaction taxonomy travels as **case attributes**
+(`case:primary_intent`, `case:concern`, and one boolean per cross-cutting flag),
+which is what makes the log interesting: you can mine and compare one process
+model per intent (feature vs. fix) or per flag (`corrects_agent` true vs. false).
+Event-level attributes add `artifact_type` (source/test/doc/config/web/data/
+notebook) and `agent_model` (`opus-4-7`/`opus-4-8`/`fable-5`), the latter enabling
+concept-drift analysis across agent generations.
+
+**Inclusion.** The 48 duplicate turns created by session resumes are dropped,
+together with the tool calls attributed to them (1,589 events, of which 1,246 are
+byte-identical replays of calls that are retained in their original session).
+Interrupt/attachment turns are kept but labelled: filtering `case:primary_intent`
+to exclude `interrupt` and `other(image/skill)` reproduces the study's
+substantive-turn set.
+
+**Privacy.** Raw tool targets (absolute paths, shell commands) are never emitted —
+only the derived `artifact_type`. The log is prompt-free and safe to publish; a
+test asserts that no raw target can leak.
+
+**Note on variants.** With 267 distinct variants over 285 cases, flat control-flow
+discovery yields a spaghetti model, as expected for developer-behaviour logs. The
+signal is in the directly-follows relations, the attribute-conditioned
+comparisons, and the usual remedies (collapse consecutive repeats, filter to top
+variants) — all of which PM4Py-UCM's filtering and activity-renaming support.
+
+## Update: Period 2 (v0.7.5 → v0.9.1, November 2026)
+
+The paper's corpus (**Period 1**, v0.2.0 → v0.7.4) is frozen: `results/` is not
+rewritten, and it is what the paper and the Zenodo deposit describe. Development
+continued, so the same method was applied to what came after the cutoff
+(**Period 2**, 2026-07-28 → 2026-11-13, releases v0.7.5 → v0.9.1). Its
+prompt-free results live in a separate folder, `results_period2/`.
+
+```bash
+python period2_extract.py    # -> out_period2/  (git-ignored, text-bearing)
+python period2_results.py    # -> results_period2/  (prompt-free; needs the pm4py-ucm repo + radon)
+python period2_figures.py    # -> results_period2/figures/figA..figE (both periods)
+```
+
+| Measure | Period 1 | Period 2 | Both |
+|---|---|---|---|
+| Sessions | 18 | 9 new + 1 continued | 27 |
+| Substantive human turns | 317 | 123 | 440 |
+| Agent tool actions | 10,328 | 4,553 | 14,881 |
+| Active time | ≈65 h | ≈36 h | ≈101 h |
+| Commits / releases | 151 / 20 | 161 / 16 | 312 / 36 |
+| Test functions at period end | 691 | 1,174 | — |
+| fix : feature | 2.3 : 1 | 1.6 : 1 | 2.1 : 1 |
+| `corrects_agent` | 18.0% | 8.9% | 15.5% |
+| `cross_cutting` | 9.8% | 12.2% | 10.5% |
+
+`results_period2/summary.csv` has the full table; `quality_summary_v0.9.1.json`
+has the static metrics and coverage (92% of the library) at v0.9.1.
+
+**What differs from Period 1, and should be said whenever these numbers are used:**
+
+- **Labels are not expert-verified.** `period2_labels.py` is a single
+  context-aware LLM pass; the Period-1 gold labels were spot-checked by the
+  author. `corrects_agent` was assigned conservatively, so its drop is the least
+  certain figure.
+- **Two sessions are excluded as off-topic** (paper editing, presentation
+  preparation); see `EXCLUDED_SESSIONS` in `period2_labels.py`.
+- **161 commits include 51 merge commits** (the project moved to pull requests;
+  Period 1 had 3).
+- **Six model versions** now appear (`opus-4-7`, `opus-4-8`, `fable-5` in Period 1;
+  `opus-4-8`, `opus-5`, `fable-5-1`, `fable-5-2` in Period 2).
+- **Period 1 can no longer be re-extracted from raw transcripts:** four of its 18
+  transcripts are gone from the local store and one was truncated, so the frozen
+  `out/` derivatives are the only source for it. `period2_extract.py` therefore
+  reads only records stamped after the Period-1 cutoff.
+
+### Event logs
+
+| File | Content |
+|---|---|
+| `results/devlog.csv` / `.xes` | Period 1, unchanged: 285 cases · 8,739 events |
+| `results_period2/devlog.csv` / `.xes` | Period 2, same schema: 125 cases · 3,314 events |
+| `results_period2/devlog_all.csv` / `.xes` | Both periods: 410 cases · 12,053 events, plus a `case:period` attribute (1 or 2) |
+
+Case ids continue across periods (1–374, then 375–534), so the combined log has
+no collisions. As in Period 1, replays created by resumed or forked sessions are
+dropped (1,226 of 4,553 raw tool calls in Period 2), and no path or command is
+ever emitted. `case:period` and `agent_model` make before/after and
+per-model comparisons a filter away.
 
 ## Notes / limitations
 

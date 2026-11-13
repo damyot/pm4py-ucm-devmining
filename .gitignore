@@ -39,3 +39,6 @@ paper/*.pdf
 paper/pg_*.png
 paper/pv_*.png
 paper/_build/
+
+# frozen baseline / later-period text-bearing derivatives (same privacy rule as out/)
+out_*/
